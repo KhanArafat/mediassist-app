@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MediAssistant JWT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="logo">MediAssistant</div>
+        <div class="topbar-right">
+          <!-- TOP ACTIONS BY LOGOUT (these are used by app.js) -->
+          <div class="top-actions">
+            <div id="topActionsPatient" class="hidden">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnPatientProfile"
+              >
+                <span class="button_top">My Profile</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnPatientAppointments"
+              >
+                <span class="button_top">Appointments</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnPatientPrescriptions"
+              >
+                <span class="button_top">Prescriptions</span>
+              </button>
+            </div>
+
+            <div id="topActionsDoctor" class="hidden">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnDoctorQueue"
+              >
+                <span class="button_top">Today’s Queue</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnDoctorFollowups"
+              >
+                <span class="button_top">Follow-ups</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnDoctorReports"
+              >
+                <span class="button_top">Reports</span>
+              </button>
+            </div>
+
+            <div id="topActionsAdmin" class="hidden">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnAdminUsers"
+              >
+                <span class="button_top">User Management</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnAdminLogs"
+              >
+                <span class="button_top">System Logs</span>
+              </button>
+            </div>
+          </div>
+
+          <span id="userInfo"></span>
+          <button id="logoutBtn" class="btn btn-secondary hidden">
+            <span class="button_top">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- AUTH SECTION (LOGIN / REGISTER) -->
+        <section id="authSection" class="auth-section">
+          <div class="auth-shell card">
+            <div class="auth-header">
+              <h1 class="app-title">MediAssistant</h1>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs neo-tabs">
+              <button id="tabLogin" class="tab active">Login</button>
+              <button id="tabRegister" class="tab">Register</button>
+            </div>
+
+            <!-- LOGIN FORM (retro card style) -->
+            <form id="loginForm" class="login-form">
+              <div class="login-container">
+                <h2 class="login-heading">LOGIN</h2>
+
+                <div class="input-group">
+                  <label for="loginEmail">EMAIL</label>
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="loginPassword">PASSWORD</label>
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder=""
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn btn-primary full">
+                  <span class="button_top">SIGN IN</span>
+                </button>
+
+                <!-- EVERYTHING UNDER SIGN IN REMOVED (socials, footer, etc) -->
+              </div>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="form login-container hidden">
+              <h2 class="login-heading">REGISTER</h2>
+
+              <div class="input-group">
+                <label for="regName">NAME</label>
+                <input
+                  type="text"
+                  id="regName"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="regEmail">EMAIL</label>
+                <input
+                  type="email"
+                  id="regEmail"
+                  placeholder="you@email.com"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="regPassword">PASSWORD</label>
+                <input
+                  type="password"
+                  id="regPassword"
+                  placeholder=""
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="regRole">ROLE</label>
+                <select id="regRole" required>
+                  <option value="">Select role</option>
+                  <option value="patient">Patient</option>
+                  <option value="doctor">Doctor</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary full">
+                <span class="button_top">Create account</span>
+              </button>
+
+              <!-- EVERYTHING UNDER CREATE ACCOUNT REMOVED -->
+            </form>
+          </div>
+        </section>
+
+        <!-- PATIENT DASHBOARD -->
+        <section id="patientDashboard" class="hidden">
+          <div class="dashboard-header">
+            <div>
+              <h2>Patient Dashboard</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Submit Symptoms</h3>
+              <form
+                id="patientCaseForm"
+                class="form"
+                enctype="multipart/form-data"
+              >
+                <label>
+                  <span>Describe your symptoms</span>
+                  <textarea
+                    id="symptomsText"
+                    rows="5"
+                    placeholder="Describe your problem, duration, pain level, etc."
+                    required
+                  ></textarea>
+                </label>
+                <label>
+                  <span>Attach reports / images (optional)</span>
+                  <input
+                    type="file"
+                    id="attachments"
+                    multiple
+                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                  />
+                </label>
+                <button type="submit" class="btn btn-primary full">
+                  <span class="button_top">Submit to MediAssistant</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>My Cases</h3>
+              <div id="patientCases"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCTOR DASHBOARD -->
+        <section id="doctorDashboard" class="hidden">
+          <div class="dashboard-header">
+            <div>
+              <h2>Doctor Dashboard</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>All Patient Cases</h3>
+              <div id="doctorCasesList"></div>
+            </div>
+            <div class="card">
+              <h3>Case Detail</h3>
+              <div id="doctorCaseDetail" class="muted">
+                Select a case from the left to view &amp; respond.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="adminDashboard" class="hidden">
+          <div class="dashboard-header">
+            <div>
+              <h2>Admin Overview</h2>
+            </div>
+          </div>
+
+          <div class="card admin-card">
+            <div id="adminStats"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

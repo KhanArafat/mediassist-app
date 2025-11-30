@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Admin User",
+    "email": "admin@mediassistant.com",
+    "passwordHash": "$2a$10$h86bvGlAjMDdl68rMOohV.oxAHKJCkOxGVD77KSSGR8mv1r6ORdia",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "name": "arafat khan",
+    "email": "arafatkhan123@gmail.com",
+    "passwordHash": "$2a$10$KEUbbfwDG6ZIs5UeAdhbherIxoYGzKdcb/g420k.SUAe/raNIto2a",
+    "role": "patient"
+  }
+]

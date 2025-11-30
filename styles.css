@@ -1,0 +1,438 @@
+/* ========= ROOT & GLOBAL ========= */
+
+:root {
+  --bg-main: #fff5f5;         /* off white with red tint */
+  --bg-card: #fffdfd;
+  --bg-card-soft: #fff7f7;
+  --red-dark: #7f1d1d;
+  --red-main: #b91c1c;
+  --red-bright: #ef4444;
+  --red-soft-border: #fecaca;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --shadow-soft: 0 18px 40px rgba(127, 29, 29, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.15), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(248, 113, 113, 0.15), transparent 60%),
+    var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--red-main);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background: #fee2e2;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========= TOP BAR ========= */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(127, 29, 29, 0.96),
+    rgba(127, 29, 29, 0.92)
+  );
+  border-bottom: 1px solid rgba(248, 113, 113, 0.7);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: #fef2f2;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ========= LAYOUT ========= */
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card-soft);
+  border-radius: 0.9rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  box-shadow: var(--shadow-soft);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--red-dark);
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  margin-bottom: 0.5rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ========= AUTH SECTION / LOGIN LOOK ========= */
+
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3rem;
+}
+
+.auth-shell {
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.app-title {
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--red-dark);
+}
+
+.neo-tabs {
+  display: inline-flex;
+  background: #fee2e2;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  padding: 3px;
+  margin: 0.75rem 0 1.25rem;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab.active {
+  background: #fef2f2;
+  color: var(--red-dark);
+}
+
+/* LOGIN CONTAINER – red/off-white variant of your design */
+
+.login-container {
+  width: 100%;
+  border: 1px solid var(--red-main);
+  padding: 32px 26px;
+  background-color: var(--bg-card);
+  color: var(--red-dark);
+  box-shadow: 8px 8px 0px var(--red-main);
+  position: relative;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  font-family: "Courier New", monospace;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px solid var(--red-main);
+  z-index: -1;
+  border-radius: 12px;
+}
+
+.login-heading {
+  color: var(--red-dark);
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* input-group */
+
+.input-group {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.input-group label,
+.login-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--red-dark);
+  font-size: 0.9rem;
+}
+
+.login-container input,
+.login-container select,
+.login-container textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--red-main);
+  background-color: #fffafa;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s;
+  border-radius: 8px;
+  color: #dc2626; /* typed text red */
+}
+
+.login-container input::placeholder,
+.login-container textarea::placeholder {
+  color: #f97373;
+}
+
+.login-container input:focus,
+.login-container select:focus,
+.login-container textarea:focus {
+  box-shadow: 4px 4px 0px var(--red-main);
+}
+
+/* ========= FORMS (global, dashboards) ========= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--red-dark);
+}
+
+/* all inputs/textareas/select in dashboards */
+
+input,
+textarea,
+select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--red-main);
+  background: #fffafa;
+  color: #dc2626;
+  font-size: 0.95rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #f97373;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--red-bright);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ========= DASHBOARD SPECIFIC FIXES (earlier requests) ========= */
+
+/* Dashboard description text (if any) must be RED */
+.dashboard-header p {
+  color: #ff0000 !important;
+}
+
+/* Username next to logout button must be OFF-WHITE */
+#userInfo {
+  color: #fff5ee !important;
+  font-weight: 600;
+}
+
+/* ========= UNIVERSE STYLE BUTTONS (adapted to .btn) ========= */
+
+.btn {
+  --button_radius: 0.75em;
+  --button_color: #fffafa;
+  --button_outline_color: var(--red-main);
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--button_radius);
+  background: var(--button_outline_color);
+  padding: 0;
+  display: inline-block;
+}
+
+.btn-primary {
+  --button_outline_color: var(--red-main);
+  --button_color: #fff5f5;
+}
+
+.btn-secondary {
+  --button_outline_color: #fee2e2;
+  --button_color: #7f1d1d;
+  color: #fee2e2;
+}
+
+.button_top {
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid var(--button_outline_color);
+  border-radius: var(--button_radius);
+  padding: 0.65em 1.4em;
+  background: var(--button_color);
+  color: var(--button_outline_color);
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+  text-align: center;
+}
+
+.btn:hover .button_top {
+  transform: translateY(-0.33em);
+}
+
+.btn:active .button_top {
+  transform: translateY(0);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* ========= DASHBOARD LAYOUT ========= */
+
+.hidden {
+  display: none !important;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .top-actions {
+    flex-wrap: wrap;
+  }
+
+  .auth-section {
+    padding-top: 1.5rem;
+  }
+}
+
+/* ========= ADMIN STATS CONTAINERS (NEW FOR YOUR REQUEST) ========= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.stat-card {
+  background: #fffafa;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  padding: 0.75rem 0.85rem;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--red-dark);
+}
+
+/* ========= (Other case cards / doctor etc. unchanged) ========= */
